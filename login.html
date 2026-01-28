@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up | OTT MART</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  
+  <style>
+    /* --- SAME STYLING AS BEFORE --- */
+    :root {
+      --primary-grad: linear-gradient(90deg, #3db5e2, #47e7bb);
+      --dark-bg: #181c24;
+      --card-bg: #232839;
+      --text-main: #e4e9f7;
+      --text-muted: #8bd3dd;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-main);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    nav {
+      background: rgba(24, 28, 36, 0.95);
+      border-bottom: 1px solid #2f364a;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 18px 0;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+      padding: 20px;
+    }
+
+    .login-container {
+      max-width: 420px;
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 40px;
+      border: 1px solid #2f364a;
+      position: relative;
+    }
+
+    .login-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--primary-grad);
+    }
+
+    h2 { text-align: center; margin-bottom: 30px; }
+    
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; margin-bottom: 8px; color: var(--text-muted); }
+    
+    input {
+      background: #12151b;
+      color: white;
+      border: 1px solid #2f364a;
+      border-radius: 8px;
+      padding: 12px 15px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .action-btn {
+      background: var(--primary-grad);
+      color: #181c24;
+      border: none;
+      font-weight: 700;
+      padding: 14px 32px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Shop</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="login.html">Sign Up</a>
+  </nav>
+
+  <div class="login-wrapper">
+    <div class="login-container">
+      <h2>Create Account</h2>
+      <p style="text-align:center; color:#8bd3dd; font-size:0.9em; margin-top:-20px; margin-bottom:20px;">
+        Register to save details 
+      </p>
+      
+      <form onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" id="new-username" placeholder="Choose a username" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="new-email" placeholder="Enter your email" required />
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="new-password" placeholder="Create a password" required />
+        </div>
+        
+        <button type="submit" class="action-btn" id="signupBtn">Register & Save Data <i class="fas fa-save"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function handleSignup(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('new-username').value;
+      const email = document.getElementById('new-email').value;
+      const password = document.getElementById('new-password').value;
+      const btn = document.getElementById('signupBtn');
+
+      // 1. Get existing users
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+
+      // 2. Check duplicate
+      if (users.some(u => u.username === username)) {
+          alert("Username already exists!");
+          return;
+      }
+
+      // 3. STORE DATA (Add new user to LocalStorage)
+      const newUser = { username, email, password, joined: new Date().toLocaleString() };
+      users.push(newUser);
+      localStorage.setItem('users', JSON.stringify(users));
+
+      // 4. DOWNLOAD CSV (Backup storage)
+      let csvContent = "Username,Email,Password,Joined Date\n";
+      csvContent += `${username},${email},${password},${newUser.joined}\n`;
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `Credentials_${username}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // 5. Feedback (No Redirect to Shop)
+      btn.innerHTML = 'Data Stored! <i class="fas fa-check"></i>';
+      alert("Account registered successfully! Data stored.");
+      
+      // Optional: Clear form for next user
+      document.getElementById('new-username').value = '';
+      document.getElementById('new-email').value = '';
+      document.getElementById('new-password').value = '';
+      
+      // NOTE: We are NOT setting 'currentUser' and NOT redirecting to index.html
+    }
+  </script>
+</body>
+</html>

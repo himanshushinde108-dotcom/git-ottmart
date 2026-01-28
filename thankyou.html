@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order Successful | Subscriptions Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .confirm-icon {
+      font-size: 4em;
+      color: #47e7bb;
+      margin-bottom: 10px;
+      animation: popIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+    }
+    @keyframes popIn {
+      0% {
+        transform: scale(0.2);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.07);
+        opacity: 1;
+      }
+      80% {
+        transform: scale(0.98);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Order Confirmed</h1>
+  </header>
+  <div class="container success">
+    <div class="confirm-icon">✅</div>
+    <p>
+      Thank you! Your payment and order were successful.<br />
+      Enjoy your subscription. You’ll receive access instructions by
+      email/phone.
+    </p>
+    <a href="index.html"
+      ><button
+        style="
+          background: linear-gradient(90deg, #3db5e2, #47e7bb);
+          color: #181c24;
+          border-radius: 8px;
+          box-shadow: 0 2px 12px #47e7bb88;
+          font-size: 1em;
+          padding: 13px 32px;
+          margin-top: 10px;
+        "
+      >
+        Continue Shopping
+      </button></a
+    >
+  </div>
+  <footer><p>&copy; 2025 Subscriptions Shop</p></footer>
+</body>
+</html>

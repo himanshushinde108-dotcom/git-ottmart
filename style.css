@@ -1,0 +1,197 @@
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #ffffff;
+    color: #789cff;
+    margin: 0;
+    letter-spacing: 0.4px;
+}
+header {
+    background: linear-gradient(90deg, #0059ff 70%, #1c7eff 100%);
+    color: #E0FFFF;
+    padding: 30px 0 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 12px #13171d60;
+    font-size: 1.5em;
+}
+nav {
+    background: #00194d;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 4px #13171d50;
+}
+nav a {
+    color: #8bd3dd;
+    margin: 0 23px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.03em;
+    transition: color 0.3s;
+}
+nav a:hover {
+    color: #c3f5ff;
+}
+.filter-bar {
+    text-align: center;
+    padding: 19px 0 15px 0;
+    background: #ad0909;
+    border-bottom: 1px solid #343b54;
+}
+.filter-bar input, .filter-bar select {
+    padding: 9px;
+    font-size: 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #181c24;
+    color: #e4e9f7;
+    box-shadow: 0 1px 5px #11111730;
+    outline: none;
+    transition: background 0.3s;
+}
+.filter-bar input:focus, .filter-bar select:focus {
+    background: #222d44;
+}
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    justify-content: center;
+    padding: 25px;
+}
+.product {
+    background: linear-gradient(135deg, #232839 55%, #282e40 100%);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px #181c2490;
+    margin: 12px;
+    padding: 28px 22px 22px 22px;
+    width: 270px;
+    text-align: center;
+    transition: transform 0.27s, box-shadow 0.27s;
+    position: relative;
+    overflow: hidden;
+}
+.product:hover {
+    transform: translateY(-7px) scale(1.04);
+    box-shadow: 0 16px 36px #0a0d1170;
+    background: linear-gradient(135deg, #282e40 50%, #12151c 100%);
+}
+
+.product img {
+    width: 70px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #222d4460;
+    background: #232839;
+    transition: box-shadow 0.23s;
+}
+.product:hover img {
+    box-shadow: 0 6px 32px #7de2fc66;
+}
+.product h3 {
+    margin: 13px 0 9px 0;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #e6f2fb;
+}
+.product p {
+    color: #8bd3dd;
+    font-weight: 500;
+    margin-bottom: 16px;
+    font-size: 1.13em;
+}
+.product button {
+    background: linear-gradient(90deg,#3db5e2,#47e7bb);
+    color: #181c24;
+    border: none;
+    font-weight: 700;
+    font-size: 1em;
+    padding: 10px 26px;
+    cursor: pointer;
+    border-radius: 7px;
+    margin-top: 5px;
+    box-shadow: 0 2px 12px #46cee4a0;
+    transition: background 0.3s, color 0.3s, transform 0.23s;
+}
+.product button:hover {
+    background: linear-gradient(90deg,#47e7bb,#3db5e2);
+    color: #111820;
+    transform: scale(1.05);
+}
+
+#cart, .container {
+    background: #232839;
+    margin: 28px auto 30px auto;
+    padding: 20px 26px 18px 26px;
+    border-radius: 14px;
+    max-width: 600px;
+    box-shadow: 0 4px 16px #181c2450;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+table, th, td { border: 1px solid #343b54; }
+th, td {
+    padding: 12px;
+    text-align: center;
+    color: #e4e9f7;
+    font-size: 1em;
+    background: #181c24;
+}
+.qty-btn {
+    padding: 5px 12px;
+    margin: 0 3px;
+    border-radius: 5px;
+    background: #3db5e2;
+    border: none;
+    color: #181c24;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.qty-btn:hover {
+    background: #46e18b;
+}
+.remove-btn {
+    background: #df4d4d;
+    color: #fff;
+    padding: 5px 13px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #df4d4d70;
+    transition: background 0.18s;
+}
+.remove-btn:hover {
+    background: #a10000;
+}
+#cart-total {
+    color: #8bd3dd;
+}
+footer {
+    background: #232839;
+    color: #9db5ca;
+    padding: 17px;
+    text-align: center;
+    letter-spacing: 1px;
+    font-size: 1em;
+}
+.success {
+    text-align: center;
+    font-size: 20px;
+    color: #43e78b;
+    padding: 28px;
+    font-weight: 600;
+}
+::-webkit-scrollbar {
+    width: 7px;
+    background: #232839;
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb {
+    background: #3db5e2;
+    border-radius: 5px;
+}

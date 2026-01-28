@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout | OTT MART</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  
+  <style>
+    /* --- MODERN THEME VARIABLES (Matching Homepage) --- */
+    :root {
+      --primary-grad: linear-gradient(90deg, #3db5e2, #47e7bb);
+      --dark-bg: #181c24;
+      --card-bg: #232839;
+      --text-main: #e4e9f7;
+      --text-muted: #8bd3dd;
+      --glass-bg: rgba(35, 40, 57, 0.85);
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Modern Navbar */
+    nav {
+      background: rgba(24, 28, 36, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2f364a;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 18px 0;
+    }
+
+    nav a {
+      color: var(--text-main);
+      position: relative;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: var(--primary-grad);
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Checkout Container */
+    .container {
+      background: var(--card-bg);
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      border: 1px solid #2f364a;
+    }
+
+    h2 {
+      border-bottom: 2px solid #2f364a;
+      padding-bottom: 15px;
+      margin-top: 0;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Table Styles */
+    .order-summary {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      margin-bottom: 30px;
+    }
+
+    .order-summary th {
+      text-transform: uppercase;
+      font-size: 0.85em;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
+    .order-summary td {
+      background: #1a1d26;
+      padding: 15px;
+      text-align: center;
+      color: var(--text-main);
+    }
+    .order-summary tr td:first-child { border-radius: 8px 0 0 8px; }
+    .order-summary tr td:last-child { border-radius: 0 8px 8px 0; }
+
+    /* Form Styles */
+    .form-label {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    input, textarea {
+      background: #12151b;
+      border: 1px solid #2f364a;
+      color: white;
+      padding: 14px;
+      border-radius: 8px;
+      width: 100%;
+      margin-bottom: 20px;
+      font-size: 1em;
+      outline: none;
+      transition: all 0.3s;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #3db5e2;
+      box-shadow: 0 0 15px rgba(61, 181, 226, 0.2);
+    }
+
+    /* QR Code Section */
+    .qr-container {
+      background: rgba(0, 0, 0, 0.2);
+      border: 2px dashed #3db5e2;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qr-title {
+      color: #47e7bb;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: block;
+      font-size: 1.1em;
+    }
+
+    .qr-code-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 10px;
+      border: 5px solid white;
+      margin-bottom: 10px;
+    }
+
+    .qr-help {
+      font-size: 0.85em;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Pay Button */
+    #payBtn {
+      background: var(--primary-grad);
+      color: #181c24;
+      border: none;
+      font-weight: 800;
+      font-size: 1.1em;
+      padding: 16px;
+      cursor: pointer;
+      border-radius: 12px;
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(71, 231, 187, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #payBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(71, 231, 187, 0.4);
+    }
+
+    #payBtn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* WhatsApp Float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background-color: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #128C7E;
+      transform: scale(1.1) translateY(-5px);
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #5a6b8c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav>
+    <a href="index.html">Shop</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="login.html">Login</a>
+  </nav>
+
+  <header style="text-align: center; margin-top: 40px;">
+    <h1 style="font-size: 2.5em; background: var(--primary-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0;"> Checkout</h1>
+  </header>
+
+  <div class="container">
+    <h2><i class="fas fa-receipt" style="color: #3db5e2; margin-right: 10px;"></i> Order Summary</h2>
+    <table class="order-summary" id="order-summary">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Items injected by script -->
+      </tbody>
+    </table>
+    <div style="text-align: right; font-size: 1.2em; font-weight: 600; color: #47e7bb; margin-top: 20px;">
+      Total to Pay: ₹<span id="total-price">0</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2><i class="fas fa-truck" style="color: #47e7bb; margin-right: 10px;"></i> Shipping Details</h2>
+    <form id="checkout-form">
+      <div class="form-label">Full Name</div>
+      <input type="text" id="name" placeholder="John Doe" required />
+      
+      <div class="form-label">Email</div>
+      <input type="email" id="email" placeholder="john@example.com" required />
+      
+      <div class="form-label">Phone</div>
+      <input type="tel" id="phone" placeholder="9876543210" required />
+      
+      <div class="form-label">Address</div>
+      <textarea id="address" rows="3" placeholder="123 Street Name, City" required></textarea>
+
+      <!-- QR Code Section -->
+      <div class="qr-container">
+        <span class="qr-title">Scan to Pay via UPI</span>
+        <!-- This is a dynamic QR generator API. Replace 'example@upi' with your actual UPI ID -->
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=example@upi&pn=OTT_Mart&am=0&cu=INR" alt="Payment QR Code" class="qr-code-img" id="qrImage">
+        <div class="qr-help">Scan this QR code with any UPI App (GPay, PhonePe, Paytm)</div>
+      </div>
+      
+      <button type="button" id="payBtn">Confirm Payment & Place Order <i class="fas fa-check-circle"></i></button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 OTT MART. All rights reserved.</p>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <!-- REPLACE '1234567890' WITH YOUR ACTUAL WHATSAPP NUMBER -->
+  <a href="https://wa.me/9081110805" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Link the script to get products and cart logic -->
+  <script src="script.js"></script>
+
+  <!-- LOCAL EXCEL/CSV EXPORT SCRIPT -->
+  <script>
+    // 1. Safely retrieve the 'cart'
+    let localCart = [];
+    try {
+        if (typeof cart !== 'undefined') {
+            localCart = cart;
+        } else {
+            localCart = JSON.parse(localStorage.getItem('cart')) || [];
+        }
+    } catch (e) {
+        localCart = JSON.parse(localStorage.getItem('cart')) || [];
+    }
+    
+    // 2. Safely retrieve the 'products' list (fallback data)
+    let localProducts = [
+        { name: "YouTube Premium (1 Month)", price: 20, img: "https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" },
+        { name: "YouTube Family Premium (1 Month)", price: 60, img: "https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" },
+        { name: "Netflix (1 Month)", price: 120, img: "https://vignette2.wikia.nocookie.net/logopedia/images/b/b2/NetflixIcon2016.jpg/revision/latest/scale-to-width-down/2000?cb=20160620223003" },
+        { name: "Sony LIV (1 Month)", price: 30, img: "https://cdn.freelogovectors.net/wp-content/uploads/2021/12/sonyliv-logo-freelogovectors.net_-400x400.png" },
+        { name: "CRUNCHYROLL (1 Month)", price: 50, img: "https://is2-ssl.mzstatic.com/image/thumb/Purple114/v4/ba/81/86/ba818651-04c4-6556-4eca-976498102112/App_Icon_-_Small-marketing.lsr/1280x768bb.png" },
+        { name: "SPOTIFY (1 Month)", price: 50, img: "https://static.vecteezy.com/system/resources/previews/042/148/631/non_2x/spotify-logo-spotify-social-media-icon-free-png.png" },
+        { name: "AIRTEL XTREAM(1 Month)", price: 40, img: "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/8d/ce/f1/8dcef19c-d597-a36f-1641-5cfa928ef456/AppIcon-1x_U007emarketing-0-10-0-85-220.png/1200x630wa.png" },
+        { name: "APPLE MUSIC (6 Month)", price: 100, img: "https://fabrikbrands.com/wp-content/uploads/Apple-Music-Logo-5.png" },
+        { name: "JIOHOTSTAR(1 Month)", price: 60, img: "https://tse4.mm.bing.net/th/id/OIP.aFJB4plUeHqm9VJyfFGo4QHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" },
+        { name: "APPLE TV (1 Month)", price: 80, img: "https://is2-ssl.mzstatic.com/image/thumb/Purple116/v4/1f/4c/8a/1f4c8ad7-61d2-9e79-47be-4a4c5e359e8f/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/1200x630wa.png" }
+    ];
+
+    const orderSummaryBody = document.querySelector("#order-summary tbody");
+    const totalPriceElement = document.getElementById("total-price");
+    const qrImage = document.getElementById("qrImage");
+    let total = 0;
+
+    // Render Order Summary
+    if (localCart.length === 0) {
+        orderSummaryBody.innerHTML = "<tr><td colspan='4'>Your cart is empty. <a href='index.html' style='color:#47e7bb;'>Go Shop</a></td></tr>";
+    } else {
+        localCart.forEach((item) => {
+          // Use name matching to find the image from the fallback list
+          let product = localProducts.find((p) => p.name === item.name);
+          
+          let logo = product
+            ? `<img src="${product.img}" alt="logo" style="width:30px; border-radius:4px; vertical-align: middle; margin-right: 8px;" />`
+            : "";
+            
+          let subtotal = item.price * item.qty;
+          total += subtotal;
+          
+          orderSummaryBody.innerHTML += `
+                    <tr>
+                        <td style="text-align: left;">${logo}${item.name}</td>
+                        <td>₹${item.price}</td>
+                        <td>${item.qty}</td>
+                        <td>₹${subtotal}</td>
+                    </tr>
+                `;
+        });
+    }
+    totalPriceElement.innerText = total;
+
+    // Update QR Code with exact amount
+    if(total > 0) {
+        const upiId = "omkhedkar2004@oksbi"; // REPLACE WITH YOUR UPI ID
+        const upiName = "OTT MART";
+        const qrData = `upi://pay?pa=${upiId}&pn=${upiName}&am=${total}&cu=INR`;
+        qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
+    }
+
+    // Handle Payment Click with LOCAL EXCEL EXPORT
+    document.getElementById("payBtn").onclick = function () {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let phone = document.getElementById("phone").value;
+      let address = document.getElementById("address").value;
+
+      if (!name || !email || !phone || !address) {
+        alert("Please fill all shipping details.");
+        return;
+      }
+
+      if (localCart.length === 0) {
+          alert("Your cart is empty!");
+          return;
+      }
+
+      // 1. Prepare CSV Headers
+      let csvContent = "Order Date,Customer Name,Email,Phone,Address,Product Name,Price,Quantity,Subtotal,Total Order Amount\n";
+      
+      const now = new Date().toLocaleString();
+      
+      // 2. Loop through cart items to create rows
+      localCart.forEach(item => {
+          // Escape quotes in data by replacing " with ""
+          const safeName = name.replace(/"/g, '""');
+          const safeAddress = address.replace(/"/g, '""').replace(/\n/g, ' ');
+          const safeItemName = item.name.replace(/"/g, '""');
+
+          let row = [
+              `"${now}"`,
+              `"${safeName}"`,
+              `"${email}"`,
+              `"${phone}"`,
+              `"${safeAddress}"`,
+              `"${safeItemName}"`,
+              item.price,
+              item.qty,
+              item.price * item.qty,
+              total // Order Total (repeated for context)
+          ].join(",");
+          csvContent += row + "\n";
+      });
+
+      // 3. Create Blob and Trigger Download
+      // Adding BOM (\uFEFF) ensures Excel opens it with correct character encoding (e.g. Rupee symbol)
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + csvContent], { type: 'text/csv;charset=utf-8;' });
+      
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      // Generate filename like: Order_JohnDoe_1678222.csv
+      const filename = `Order_${name.replace(/[^a-z0-9]/gi, '_').substring(0, 15)}_${Date.now()}.csv`;
+      link.setAttribute("download", filename);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      
+      // Trigger download
+      link.click();
+      document.body.removeChild(link);
+
+      // 4. Update Button & Redirect
+      const btn = document.getElementById("payBtn");
+      btn.innerHTML = 'Downloading Order... <i class="fas fa-file-excel"></i>';
+      btn.disabled = true;
+
+      setTimeout(() => {
+          // Clear cart after successful "order"
+          localStorage.removeItem("cart");
+          window.location.href = "thankyou.html";
+      }, 2000); 
+    };
+  </script>
+</body>
+</html>

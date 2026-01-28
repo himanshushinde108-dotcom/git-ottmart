@@ -1,0 +1,62 @@
+[
+  {
+    "name": "YouTube Premium (1 Month)",
+    "price": 20,
+    "category": "subscriptions",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png"
+  },
+  {
+    "name": "YouTube Family Premium (1 Month)",
+    "price": 60,
+    "category": "subscriptions",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png"
+  },
+  {
+    "name": "Netflix (1 Month)",
+    "price": 120,
+    "category": "subscriptions",
+    "img": "https://vignette2.wikia.nocookie.net/logopedia/images/b/b2/NetflixIcon2016.jpg/revision/latest/scale-to-width-down/2000?cb=20160620223003"
+  },
+  {
+    "name": "Sony LIV (1 Month)",
+    "price": 30,
+    "category": "subscriptions",
+    "img": "https://cdn.freelogovectors.net/wp-content/uploads/2021/12/sonyliv-logo-freelogovectors.net_-400x400.png"
+  },
+  {
+    "name": "CRUNCHYROLL (1 Month)",
+    "price": 50,
+    "category": "subscriptions",
+    "img": "https://is2-ssl.mzstatic.com/image/thumb/Purple114/v4/ba/81/86/ba818651-04c4-6556-4eca-976498102112/App_Icon_-_Small-marketing.lsr/1280x768bb.png"
+  },
+  {
+    "name": "SPOTIFY (1 Month)",
+    "price": 50,
+    "category": "subscriptions",
+    "img": "https://static.vecteezy.com/system/resources/previews/042/148/631/non_2x/spotify-logo-spotify-social-media-icon-free-png.png"
+  },
+  {
+    "name": "AIRTEL XTREAM(1 Month)",
+    "price": 40,
+    "category": "subscriptions",
+    "img": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/8d/ce/f1/8dcef19c-d597-a36f-1641-5cfa928ef456/AppIcon-1x_U007emarketing-0-10-0-85-220.png/1200x630wa.png"
+  },
+  {
+    "name": "APPLE MUSIC (6 Month)",
+    "price": 100,
+    "category": "subscriptions",
+    "img": "https://fabrikbrands.com/wp-content/uploads/Apple-Music-Logo-5.png"
+  },
+  {
+    "name": "JIOHOTSTAR(1 Month)",
+    "price": 60,
+    "category": "subscriptions",
+    "img": "https://tse4.mm.bing.net/th/id/OIP.aFJB4plUeHqm9VJyfFGo4QHaFj?rs=1&pid=ImgDetMain&o=7&rm=3"
+  },
+  {
+    "name": "APPLE TV (1 Month)",
+    "price": 80,
+    "category": "subscriptions",
+    "img": "https://is2-ssl.mzstatic.com/image/thumb/Purple116/v4/1f/4c/8a/1f4c8ad7-61d2-9e79-47be-4a4c5e359e8f/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/1200x630wa.png"
+  }
+]
